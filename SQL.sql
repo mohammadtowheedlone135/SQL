@@ -807,3 +807,96 @@ values (37,'towheed',78000,27,101)
 
 
 update table empolye 
+
+
+use ilsdb
+
+
+create procedure getalldeta
+as begin 
+select * from empolye 
+end
+getalldeta
+
+create procedure givempolyebyid
+
+values(@id,@name,@salary,@age,@depid)
+insertdata 37,'gowhar',44000,25,100
+
+
+--highest salary in each dept
+
+use ilsdb
+select e.name, e.salary, d.deptname from empolye e join department d 
+on e.deptid = d.deptid
+where e.salary=
+(
+select MAX(salary) from empolye
+where Deptid = e.Deptid
+)
+order by salary desc
+
+
+
+
+
+
+select name,salary from empolye e
+where salary=(
+select MAX(salary) from empolye
+where Deptid = e.Deptid
+)
+
+
+use ilsdb
+select * from empolye
+
+insert into empolye(empid,name,salary,age,Deptid)
+values(37,'Gazal',10000,24,101)
+
+delete from empolye
+where empid = 38
+
+select * from empolye
+
+
+use ilsdb
+
+
+create trigger inrt_trg
+on empolye
+after insert 
+as begin 
+print('you inserted a row successfully')
+end
+
+select * from empolye
+insert into empolye (empid , name , salary , age, Deptid)
+values (37 ,'yawar',33000,28,101)
+
+alter trigger inrt_trg
+on empolye
+after update
+as begin 
+print('you updated this row sucessfully')
+end
+
+sp_rename 'inrt_trg','upd_trg'
+
+update empolye 
+set salary = 25000
+where empid = 37
+
+select * from empolye
+
+create trigger del_trg 
+on empolye 
+after delete
+as begin 
+
+print ( 'this row is deleted sucessfully')
+end
+
+delete from empolye where empid = 37
+
+
