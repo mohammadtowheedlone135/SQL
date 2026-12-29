@@ -900,3 +900,32 @@ end
 delete from empolye where empid = 37
 
 
+
+use ilsdb
+
+-- transactions
+create table account
+(
+accid int,
+holdername varchar (40),
+balance int
+)
+
+insert into account values(1,'wasiq',100000),(2,'towheed',5000)
+select * from account
+
+begin transaction
+begin try 
+update account set balance =balance -500 where accid = 1
+--
+--
+update account set balance =balance +500 where accid = 2
+commit 
+end try 
+begin catch 
+rollback 
+end catch
+
+
+
+
