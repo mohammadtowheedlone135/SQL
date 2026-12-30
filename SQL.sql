@@ -926,6 +926,18 @@ begin catch
 rollback 
 end catch
 
+use ilsdb
+
+sp_helpindex 'empolye'
+
+
+create nonclustered index idx_name
+on empolye(name)
+
+drop index idx_name on empolye
+
+
+
 
 
 
