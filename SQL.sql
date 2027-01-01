@@ -942,6 +942,13 @@ use ilsdb
 
 
 
+use ilsdb
+
+create table prisoners
+values(towheed
+
+
+
 
 
 
